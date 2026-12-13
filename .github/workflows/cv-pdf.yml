@@ -43,8 +43,17 @@ jobs:
 
       - name: Generate HTML
         run: |
-          printf '%s\n' '<p class="cv-download"><a href="manena_cv.pdf">Stáhnout PDF</a> · <a href="manena_cv.docx">Stáhnout DOCX</a></p>' > /tmp/cv-footer.html
+          printf '%s\n' '<nav class="cv-download" aria-label="Stažení životopisu"><a href="manena_cv.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Stáhnout PDF</a><a href="manena_cv.docx" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Stáhnout DOCX</a></nav>' > /tmp/cv-footer.html
           pandoc cv/manena_cv.md --standalone --to=html5 --css=style.css --include-after-body=/tmp/cv-footer.html --output cv/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("cv/index.html")
+          html = page.read_text(encoding="utf-8")
+          start = html.index("<p>", html.index("</header>"))
+          end = html.index("</p>", start) + len("</p>")
+          buttons = Path("/tmp/cv-footer.html").read_text(encoding="utf-8").replace('class="cv-download"', 'class="cv-download cv-download-top"')
+          page.write_text(html[:end] + "\n" + buttons + html[end:], encoding="utf-8")
+          PY
           cp cv/index.html cv/manena_cv.html
           test -s cv/index.html
 
