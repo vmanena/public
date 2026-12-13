@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: cv-pdf-main
@@ -57,3 +59,19 @@ jobs:
           fi
           git commit -m "docs(cv): update generated PDF"
           git push
+
+      - name: Prepare site files
+        run: |
+          mkdir -p _site
+          git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
+          cp cv/cv.pdf _site/cv/cv.pdf
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
