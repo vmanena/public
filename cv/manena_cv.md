@@ -4,9 +4,9 @@ subtitle: "Učitel informatiky a specialista na digitální vzdělávání"
 lang: cs-CZ
 ---
 
-Hradec Králové • [+420 777 637 362](tel:+420777637362) • [vaclav@manena.info](mailto:vaclav@manena.info) • [manena.info](https://manena.info)
+Hradec Králové • [+420 777 637 362](tel:+420777637362) • [vaclav@manena.info](mailto:vaclav@manena.info) • [manena.info](https://manena.info) • [github.com/vmanena](https://github.com/vmanena)
 
-Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast KYBcast.
+Učím informatiku na střední škole a školím pedagogy v praktickém využití umělé inteligence a v oblasti kybernetické bezpečnosti. Vytvářím digitální nástroje a vzdělávací materiály, pomáhám školám zavádět technologie do výuky a moderuji podcast KYBcast.
 
 ## Pracovní zkušenosti – poslední roky
 
@@ -68,9 +68,19 @@ Výuka informatiky a správa počítačové učebny.
 
 ## Odborné dovednosti
 
-Didaktika informatiky, praktické využití AI ve vzdělávání, kybernetická bezpečnost a metodická podpora škol. Vývoj webových nástrojů, automatizace, e-learning a nasazování open-source řešení. Zkušenosti se vzdělávacími granty a akreditacemi MŠMT.
+**Vzdělávání:** didaktika informatiky, vzdělávání pedagogů, metodická podpora škol.
+
+**Umělá inteligence:** praktické a didaktické využití AI, vývoj nástrojů s podporou AI.
+
+**Kybernetická bezpečnost:** vzdělávání, osvěta a prevence.
+
+**Technologie:** vývoj webových aplikací, automatizace, e-learning a open-source řešení.
+
+**Projektová činnost:** vzdělávací granty a akreditace MŠMT.
 
 ## Další odborné aktivity
+
+Správa facebookové skupiny Výuka informatiky.
 
 Mentor, lektor, odborný garant a spoluřešitel vzdělávacích projektů: Cool pedagog, Média a multimédia v pedagogické praxi, Rozvoj e-learningových kompetencí akademických pracovníků a Pregraduální a rozšiřující vzdělávání na pedagogických fakultách.
 
