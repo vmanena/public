@@ -1,11 +1,16 @@
-# Životopis
+# Životopis – Markdown, HTML a PDF
 
-Zdrojem je [zivotopis.md](zivotopis.md). Po změně Markdownu v hlavní větvi se automaticky vygeneruje PDF.
+Jediným zdrojem je [zivotopis.md](zivotopis.md). Kdykoli jej upravíte v hlavní větvi `main`, GitHub Actions vytvoří HTML i PDF.
 
-**Stálý odkaz na PDF:** https://vmanena.github.io/public/cv/cv.pdf
+- **HTML (veřejná stránka):** https://vmanena.github.io/public/cv/
+- **PDF (ke stažení):** https://vmanena.github.io/public/cv/cv.pdf
 
-Soubor `cv.pdf` se při každé úpravě přepíše, jeho adresa zůstává stejná. PDF vzniká pomocí Pandocu a XeLaTeXu. Pro české znaky se používá font DejaVu Sans. Chcete-li aktualizovat CV, upravte pouze `zivotopis.md`; `cv.pdf` neupravujte ručně.
+Obě adresy zůstávají při aktualizacích stejné. Běžné Markdown odkazy se převádějí na klikací odkazy v HTML i PDF. Vzhled webu upravíte v [style.css](style.css). HTML je responzivní a obsahuje tiskový styl.
 
-**První nastavení:** v repozitáři otevřete **Settings → Pages → Build and deployment → Source** a vyberte **GitHub Actions**. Tento krok je nutný pro přímé nasazení aktuálního PDF a zachování stejné veřejné adresy. Workflow publikuje všechny sledované soubory repozitáře, takže ostatní veřejné materiály zůstanou dostupné. Pokud existující GitHub Pages používá Jekyll k převodu Markdownu na stránky, ověřte před změnou režimu i tyto stránky; nové workflow nasazuje statické soubory přímo bez Jekyll buildu.
+HTML vytváří Pandoc, PDF Pandoc + XeLaTeX. Pro české znaky v PDF se používá DejaVu Sans. Vygenerované soubory `index.html` a `cv.pdf` neupravujte ručně.
 
-Po sloučení sledujte workflow **Generate CV PDF** na záložce Actions. Workflow můžete spustit také ručně (**Run workflow**).
+## První spuštění
+
+V repozitáři nastavte **Settings → Pages → Build and deployment → Source → GitHub Actions**. Poté sloučte připravený pull request a v **Actions → Generate CV HTML and PDF** zkontrolujte první běh (lze spustit i ručně přes **Run workflow**).
+
+Pozor: nové workflow publikuje soubory repozitáře přímo. Pokud některé stávající stránky používají Jekyll k převodu Markdownu na HTML, bude nutné před změnou Pages nastavení ověřit jejich kompatibilitu. Workflow potřebuje povolené zapisování do repozitáře (nastavení **Settings → Actions → General → Workflow permissions**), protože commitne aktualizované PDF a HTML.
