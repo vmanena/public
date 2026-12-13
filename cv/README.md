@@ -6,7 +6,7 @@ Jediným zdrojem je [manena_cv.md](manena_cv.md). GitHub Actions automaticky gen
 - **PDF:** https://vmanena.github.io/public/cv/manena_cv.pdf
 - **DOCX:** https://vmanena.github.io/public/cv/manena_cv.docx
 
-HTML je dostupné také jako https://vmanena.github.io/public/cv/manena_cv.html. Původní adresa PDF (`cv.pdf`) zůstává funkční.
+HTML je dostupné také jako https://vmanena.github.io/public/cv/manena_cv.html.
 
 Adresy zůstávají při aktualizacích stejné. HTML vytváří Pandoc, PDF WeasyPrint a DOCX Pandoc s následnou úpravou pomocí python-docx.
 
