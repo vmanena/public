@@ -22,19 +22,21 @@ Online výuka informačních a komunikačních technologií na [Lyceu Březová]
 
 Výuka předmětů Hardware a Operační systémy.
 
-### [Přírodovědecká fakulta UHK](https://www.uhk.cz/prf) [2016–2019]{.period}
+## Vybrané současné projekty
 
-Odborný asistent na Katedře informatiky. Výuka didaktiky informatiky a technologií e-learningu.
+**[Živá tabule / ZiwaBoard](https://zivatabule.cz/)** – spolutvorba a rozvoj webových nástrojů pro interaktivní výuku v české i mezinárodní verzi.
 
-### [Pedagogická fakulta UHK](https://www.uhk.cz/pdf) [2013–2015]{.period}
+**[MegaText](https://megatext.cz/)** – vývoj webového nástroje pro promítání textů, QR kódů a časových údajů.
 
-Odborný asistent na Katedře technických předmětů. Výuka tvorby e-learningu, multimédií a digitální fotografie a výuka obecné didaktiky informatiky pro PřF UHK.
+**[Klima třídy](https://klimatridy.cz/)** – spolutvorba digitálního nástroje pro analýzu sociálních vztahů ve školních třídách.
 
-### [Filozofická fakulta UHK](https://www.uhk.cz/ff) [2008–2013]{.period}
+**[Hesla krok za krokem](https://hesla.manena.info/)** – praktické návody ke správě hesel a zabezpečení účtů.
 
-Odborný asistent na Katedře pomocných věd historických a archivnictví a systémový analytik fakultního informačního systému.
+**[Plaťte bezpečně](https://platby.manena.info/)** – osvětové materiály zaměřené na bezpečné elektronické platby.
 
-## Vzdělání
+**[Pomoc po podvodu](https://pomocpopodvodu.cz/)** – charitativní a osvětový projekt zaměřený na pomoc obětem kybernetických podvodů a prevenci.
+
+## Vzdělání {.page-break}
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) · Ph.D. [2004–2008]{.period}
 
@@ -44,46 +46,30 @@ Teorie vyučování technických předmětů.
 
 Učitelství pro střední školy, obor informatika a základy techniky.
 
-## Dřívější praxe {.page-break}
+## Dřívější praxe
+
+### [Univerzita Hradec Králové](https://www.uhk.cz/) [2008–2019]{.period}
+
+Odborný asistent na filozofické (2008–2013), pedagogické (2013–2015) a přírodovědecké fakultě (2016–2019). Didaktika informatiky, e-learning, multimédia a systémová analýza.
 
 ### [SPŠ a SOU Hradební, Hradec Králové](https://www.hradebni.cz/) [2005–2008]{.period}
 
-Výuka předmětu Správa prostředků informačních technologií.
+Výuka správy prostředků informačních technologií.
 
 ### [Pedagogická fakulta UHK](https://www.uhk.cz/pdf) [2004–2008]{.period}
 
-Asistent na Katedře technických předmětů, od roku 2005 odborný asistent. Výuka technické a počítačové grafiky, principů a stavby počítačů a úvodu do hardwarové a softwarové konfigurace.
+Asistent, od roku 2005 odborný asistent. Výuka počítačové grafiky, hardwaru a softwarové konfigurace.
 
 ### ZŠ Zálabí, Hradec Králové [2002–2005]{.period}
 
-Výuka informatiky v 6.–9. třídě, v 6. a 7. třídě v rámci pracovních činností. Experimentální výuka práce s vektorovým editorem Zoner Callisto v 5. třídě a správa počítačové učebny.
-
-### [Univerzita Hradec Králové](https://www.uhk.cz/) [2001–2002]{.period}
-
-Vedení kurzů Zoner Callisto pro učitele ZŠ a AutoCAD pro učitele SŠ.
+Výuka informatiky a správa počítačové učebny.
 
 ## Odborné dovednosti
 
-Zavádění e-learningu ve školách a organizacích včetně metodické podpory. Návrh řešení na míru a nasazování open-source nástrojů. Zkušenosti se softwarem pro školní administrativu, vzdělávacími granty a projekty ESF a akreditacemi MŠMT.
+Didaktika informatiky, praktické využití AI ve vzdělávání, kybernetická bezpečnost a metodická podpora škol. Vývoj webových nástrojů, automatizace, e-learning a nasazování open-source řešení. Zkušenosti se vzdělávacími granty a akreditacemi MŠMT.
 
-## Projekty a další aktivity
+## Další odborné aktivity
 
-### Cool pedagog
+Mentor, lektor, odborný garant a spoluřešitel vzdělávacích projektů: Cool pedagog, Média a multimédia v pedagogické praxi, Rozvoj e-learningových kompetencí akademických pracovníků a Pregraduální a rozšiřující vzdělávání na pedagogických fakultách.
 
-Mentor a lektor projektu ESF (CZ.1.07/1.3.00/51.0007).
-
-### Média a multimédia v pedagogické praxi
-
-Odborný garant vzdělávacího modulu projektu ESF (CZ.1.07/1.3.01/02.0002).
-
-### Rozvoj e-learningových kompetencí akademických pracovníků
-
-Odborný garant vzdělávacího modulu projektu ESF (CZ.04.1.03/3.2.15.3/0406).
-
-### Pregraduální a rozšiřující vzdělávání na pedagogických fakultách
-
-Spoluřešitel grantu (CZ.04.01.03/3.2.15.2/0216).
-
-### Počítačový a internetový terminál
-
-Spoluautor užitného vzoru č. 19853 (Úřad průmyslového vlastnictví).
+Spoluautor užitného vzoru č. 19853 – Počítačový a internetový terminál (Úřad průmyslového vlastnictví).
