@@ -13,3 +13,7 @@ Adresy zůstávají při aktualizacích stejné. HTML vytváří Pandoc, PDF Wea
 Vzhled HTML a PDF určuje [style.css](style.css), vzhled Wordu [style_docx.py](style_docx.py). Vygenerované soubory neupravujte ručně.
 
 Workflow lze spustit ručně v Actions → Generate CV HTML, PDF and DOCX. GitHub Pages musí používat jako zdroj GitHub Actions; workflow potřebuje oprávnění zapisovat do repozitáře.
+
+## Hypertextové odkazy
+
+Odkazy v Markdownu zapisujte běžnou syntaxí `[text](https://example.org)`. V HTML zůstávají všechny klikací. Filtr [print-links.lua](print-links.lua) v PDF a DOCX ponechává pouze kontaktní odkazy (telefon, e-mail a manena.info); ostatní převádí na obyčejný text.
