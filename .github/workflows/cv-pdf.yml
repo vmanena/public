@@ -101,28 +101,35 @@ jobs:
           fi
           git push
 
-      - name: Prepare site files
-        run: |
-          mkdir -p _site
-          git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
-          cp cv/index.html _site/cv/index.html
-          cp cv/manena_cv.docx _site/cv/manena_cv.docx
-          cp -r cv/fonts _site/cv/
-          touch _site/.nojekyll
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - name: Render public Markdown landing pages
+      - name: Prepare Jekyll source
         run: |
-          find _site -type f -iname 'readme.md' -not -path '_site/cv/*' -not -path '_site/.github/*' -print0 | while IFS= read -r -d '' source; do
-            target="$(dirname "$source")/index.html"
-            if [ ! -f "$target" ]; then
-              pandoc "$source" --from=gfm --standalone --metadata lang=cs --metadata pagetitle="Veřejné materiály" --output "$target"
-            fi
-          done
+          mkdir -p _source
+          git ls-files -z | tar --null -T - -cf - | tar -xf - -C _source
+          cp -r cv/fonts _source/cv/
+          rm -rf _source/.github
+          rm -f _source/.nojekyll
+          if [ ! -f _source/_config.yml ]; then
+            printf '%s\n' 'theme: jekyll-theme-primer' > _source/_config.yml
+          fi
+
+      - name: Build public site with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_source
+          destination: ./_site
+
+      - name: Preserve generated CV and verify public pages
+        run: |
+          cp -r cv/fonts _site/cv/
+          cp cv/index.html cv/manena_cv.html cv/manena_cv.pdf cv/manena_cv.docx cv/style.css _site/cv/
           test -s _site/index.html
           test -s _site/gif/index.html
           test -s _site/ruffle/index.html
           test -s _site/disable_search_box_suggestions/index.html
-          pandoc _site/disable_search_box_suggestions.md --from=gfm --standalone --metadata lang=cs --metadata pagetitle="Windows" --output _site/disable_search_box_suggestions.html
+          test -s _site/cv/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
