@@ -4,7 +4,7 @@ Jediným zdrojem je [zivotopis.md](zivotopis.md). GitHub Actions automaticky gen
 
 - **HTML:** https://vmanena.github.io/public/cv/
 - **PDF:** https://vmanena.github.io/public/cv/cv.pdf
-- **DOCX:** https://vmanena.github.io/public/cv/cv.docx
+- **DOCX:** https://vmanena.github.io/public/cv/manena_cv.docx
 
 Adresy zůstávají při aktualizacích stejné. HTML vytváří Pandoc, PDF WeasyPrint a DOCX Pandoc s následnou úpravou pomocí python-docx.
 
