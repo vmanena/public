@@ -16,7 +16,13 @@ h3 { font-size: 1.05rem; margin: .65rem 0 .1rem; line-height: 1.3; }
 p { margin: 0 0 .55rem; }
 a { color: #007C83; text-decoration: underline; text-decoration-color: #9BC4C6; text-decoration-thickness: 1px; text-underline-offset: .18em; overflow-wrap: anywhere; }
 a:hover, a:focus-visible { text-decoration-color: currentColor; }
-.cv-download { margin-top: 2rem; }
+.cv-download { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 2rem; }
+.cv-download-top { margin: .9rem 0 1.2rem; }
+.cv-download a { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .9rem; border: 1px solid #007C83; border-radius: 6px; font-weight: bold; text-decoration: none; }
+.cv-download a:first-of-type { background: #007C83; color: white; }
+.cv-download a:hover { background: #e5f1f1; color: #005b60; }
+.cv-download a:focus-visible { outline: 2px solid #007C83; outline-offset: 3px; }
+.cv-download svg { width: 1em; height: 1em; flex-shrink: 0; }
 @media screen and (max-width: 650px) {
   body { margin: 0; padding: 1.4rem; }
   h1.title { font-size: 2rem; }
