@@ -6,13 +6,13 @@ lang: cs-CZ
 
 Hradec Králové • [+420 777 637 362](tel:+420777637362) • [vaclav@manena.info](mailto:vaclav@manena.info) • [manena.info](https://manena.info)
 
-Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast KYBcast.
+Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast [KYBcast](https://kybcast.cz/).
 
 ## Pracovní zkušenosti
 
 ### Národní pedagogický institut České republiky [2018–dosud]{.period}
 
-E-learningový specialista. Spolupráce na webinářích pro pedagogy, podpora škol v Královéhradeckém kraji jako IT guru v rámci Národního plánu obnovy a moderování podcastu KYBcast.
+E-learningový specialista. Spolupráce na webinářích pro pedagogy, podpora škol v Královéhradeckém kraji jako IT guru v rámci Národního plánu obnovy a moderování podcastu [KYBcast](https://kybcast.cz/).
 
 ### Školy Březová [2017–dosud]{.period}
 
