@@ -124,6 +124,16 @@ jobs:
       - name: Preserve generated CV and verify public pages
         run: |
           sudo chown -R "$(id -u):$(id -g)" _site
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          page = Path("_site/index.html")
+          html = page.read_text(encoding="utf-8")
+          html, count = re.subn(r'<h1>\s*<a\b[^>]*>\s*public\s*</a>\s*</h1>', '', html, count=1)
+          if not count:
+              print("::warning::Repository heading not found in landing page")
+          page.write_text(html, encoding="utf-8")
+          PY
           cp -r cv/fonts _site/cv/
           cp cv/index.html cv/manena_cv.html cv/manena_cv.pdf cv/manena_cv.docx cv/style.css _site/cv/
           test -s _site/index.html
