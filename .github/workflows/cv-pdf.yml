@@ -40,9 +40,8 @@ jobs:
 
       - name: Generate PDF from HTML
         run: |
-          weasyprint cv/index.html cv/cv.pdf
-          test -s cv/cv.pdf
-          cp cv/cv.pdf cv/manena_cv.pdf
+          weasyprint cv/index.html cv/manena_cv.pdf
+          test -s cv/manena_cv.pdf
           pdfinfo cv/manena_cv.pdf
 
       - name: Generate Word document
@@ -54,14 +53,14 @@ jobs:
 
       - name: Commit generated HTML, PDF and DOCX
         run: |
-          if git diff --quiet -- cv/cv.pdf cv/index.html cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html && git ls-files --error-unmatch cv/cv.pdf >/dev/null 2>&1 && git ls-files --error-unmatch cv/index.html >/dev/null 2>&1 && git ls-files --error-unmatch cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html >/dev/null 2>&1 && ! git ls-files --error-unmatch cv/zivotopis.md >/dev/null 2>&1; then
+          if git diff --quiet -- cv/index.html cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html && git ls-files --error-unmatch cv/manena_cv.pdf >/dev/null 2>&1 && git ls-files --error-unmatch cv/index.html >/dev/null 2>&1 && git ls-files --error-unmatch cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html >/dev/null 2>&1 && ! git ls-files --error-unmatch cv/cv.pdf >/dev/null 2>&1 && ! git ls-files --error-unmatch cv/zivotopis.md >/dev/null 2>&1; then
             echo "Generated files are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm --ignore-unmatch cv/cv.docx cv/zivotopis.md
-          git add cv/cv.pdf cv/index.html cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html
+          git rm --ignore-unmatch cv/cv.pdf cv/cv.docx cv/zivotopis.md
+          git add cv/manena_cv.pdf cv/index.html cv/manena_cv.docx cv/manena_cv.pdf cv/manena_cv.html
           if git diff --cached --quiet; then
             echo "No PDF changes to commit."
             exit 0
@@ -73,7 +72,6 @@ jobs:
         run: |
           mkdir -p _site
           git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
-          cp cv/cv.pdf _site/cv/cv.pdf
           cp cv/index.html _site/cv/index.html
           cp cv/manena_cv.docx _site/cv/manena_cv.docx
           touch _site/.nojekyll
