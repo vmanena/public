@@ -40,13 +40,14 @@ jobs:
 
       - name: Generate PDF from HTML
         run: |
-          weasyprint cv/index.html cv/manena_cv.pdf
+          pandoc cv/manena_cv.md --standalone --to=html5 --lua-filter=cv/print-links.lua --css=style.css --output /tmp/cv-print.html
+          weasyprint --base-url "$PWD/cv/" /tmp/cv-print.html cv/manena_cv.pdf
           test -s cv/manena_cv.pdf
           pdfinfo cv/manena_cv.pdf
 
       - name: Generate Word document
         run: |
-          pandoc cv/manena_cv.md --standalone --output cv/manena_cv.docx
+          pandoc cv/manena_cv.md --standalone --lua-filter=cv/print-links.lua --output cv/manena_cv.docx
           /usr/bin/python3 cv/style_docx.py cv/manena_cv.docx
           test -s cv/manena_cv.docx
           unzip -tq cv/manena_cv.docx
