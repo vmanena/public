@@ -10,47 +10,47 @@ Učím informatiku na střední škole a školím pedagogy v praktickém využit
 
 ## Pracovní zkušenosti
 
-### Národní pedagogický institut České republiky [2018–dosud]{.period}
+### [Národní pedagogický institut České republiky](https://www.npi.cz/) [2018–dosud]{.period}
 
-E-learningový specialista. Spolupráce na webinářích pro pedagogy, podpora škol v Královéhradeckém kraji jako IT guru v rámci Národního plánu obnovy a moderování podcastu [KYBcast](https://kybcast.cz/).
+E-learningový specialista. Spolupráce na webinářích pro pedagogy, podpora škol v Královéhradeckém kraji jako IT guru v rámci [Národního plánu obnovy](https://msmt.gov.cz/vzdelavani/digitalni-vzdelavani/narodni-plan-obnovy) a moderování podcastu [KYBcast](https://kybcast.cz/).
 
-### Školy Březová [2017–dosud]{.period}
+### [Školy Březová](https://www.skolybrezova.eu/) [2017–dosud]{.period}
 
-Online výuka informačních a komunikačních technologií na Lyceu Březová.
+Online výuka informačních a komunikačních technologií na [Lyceu Březová](https://www.skolybrezova.eu/o-lyceu/forma-vzdelavani).
 
-### SPŠ a SOU Hradební, Hradec Králové [2022–2026]{.period}
+### [SPŠ a SOU Hradební, Hradec Králové](https://www.hradebni.cz/) [2022–2026]{.period}
 
 Výuka předmětů Hardware a Operační systémy.
 
-### Přírodovědecká fakulta UHK [2016–2019]{.period}
+### [Přírodovědecká fakulta UHK](https://www.uhk.cz/prf) [2016–2019]{.period}
 
 Odborný asistent na Katedře informatiky. Výuka didaktiky informatiky a technologií e-learningu.
 
-### Pedagogická fakulta UHK [2013–2015]{.period}
+### [Pedagogická fakulta UHK](https://www.uhk.cz/pdf) [2013–2015]{.period}
 
 Odborný asistent na Katedře technických předmětů. Výuka tvorby e-learningu, multimédií a digitální fotografie a výuka obecné didaktiky informatiky pro PřF UHK.
 
-### Filozofická fakulta UHK [2008–2013]{.period}
+### [Filozofická fakulta UHK](https://www.uhk.cz/ff) [2008–2013]{.period}
 
 Odborný asistent na Katedře pomocných věd historických a archivnictví a systémový analytik fakultního informačního systému.
 
 ## Vzdělání
 
-### Univerzita Hradec Králové · Ph.D. [2004–2008]{.period}
+### [Univerzita Hradec Králové](https://www.uhk.cz/) · Ph.D. [2004–2008]{.period}
 
 Teorie vyučování technických předmětů.
 
-### Univerzita Hradec Králové · Mgr. [1999–2004]{.period}
+### [Univerzita Hradec Králové](https://www.uhk.cz/) · Mgr. [1999–2004]{.period}
 
 Učitelství pro střední školy, obor informatika a základy techniky.
 
 ## Dřívější praxe {.page-break}
 
-### SPŠ a SOU Hradební, Hradec Králové [2005–2008]{.period}
+### [SPŠ a SOU Hradební, Hradec Králové](https://www.hradebni.cz/) [2005–2008]{.period}
 
 Výuka předmětu Správa prostředků informačních technologií.
 
-### Pedagogická fakulta UHK [2004–2008]{.period}
+### [Pedagogická fakulta UHK](https://www.uhk.cz/pdf) [2004–2008]{.period}
 
 Asistent na Katedře technických předmětů, od roku 2005 odborný asistent. Výuka technické a počítačové grafiky, principů a stavby počítačů a úvodu do hardwarové a softwarové konfigurace.
 
@@ -58,7 +58,7 @@ Asistent na Katedře technických předmětů, od roku 2005 odborný asistent. V
 
 Výuka informatiky v 6.–9. třídě, v 6. a 7. třídě v rámci pracovních činností. Experimentální výuka práce s vektorovým editorem Zoner Callisto v 5. třídě a správa počítačové učebny.
 
-### Univerzita Hradec Králové [2001–2002]{.period}
+### [Univerzita Hradec Králové](https://www.uhk.cz/) [2001–2002]{.period}
 
 Vedení kurzů Zoner Callisto pro učitele ZŠ a AutoCAD pro učitele SŠ.
 
@@ -68,7 +68,7 @@ Zavádění e-learningu ve školách a organizacích včetně metodické podpory
 
 ## Projekty a další aktivity
 
-### Cool pedagog
+### [Cool pedagog](https://zstgmvimperk.cz/projekty-nasi-skoly/vzajemnym-ucenim-cool-pedagog-21-stoleti/)
 
 Mentor a lektor projektu ESF (CZ.1.07/1.3.00/51.0007).
 
