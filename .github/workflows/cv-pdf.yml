@@ -1,4 +1,4 @@
-name: Generate CV HTML and PDF
+name: Generate CV HTML, PDF and DOCX
 
 on:
   push:
@@ -29,11 +29,11 @@ jobs:
       - name: Install rendering tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pandoc weasyprint fonts-crosextra-carlito poppler-utils
+          sudo apt-get install -y --no-install-recommends pandoc weasyprint fonts-crosextra-carlito poppler-utils python3-docx
 
       - name: Generate HTML
         run: |
-          printf '%s\n' '<p class="cv-download"><a href="cv.pdf">Stáhnout životopis v PDF</a></p>' > /tmp/cv-footer.html
+          printf '%s\n' '<p class="cv-download"><a href="cv.pdf">Stáhnout PDF</a> · <a href="cv.docx">Stáhnout DOCX</a></p>' > /tmp/cv-footer.html
           pandoc cv/zivotopis.md --standalone --to=html5 --css=style.css --include-after-body=/tmp/cv-footer.html --output cv/index.html
           test -s cv/index.html
 
@@ -43,20 +43,27 @@ jobs:
           test -s cv/cv.pdf
           pdfinfo cv/cv.pdf
 
-      - name: Commit generated HTML and PDF
+      - name: Generate Word document
         run: |
-          if git diff --quiet -- cv/cv.pdf cv/index.html && git ls-files --error-unmatch cv/cv.pdf >/dev/null 2>&1 && git ls-files --error-unmatch cv/index.html >/dev/null 2>&1; then
+          pandoc cv/zivotopis.md --standalone --output cv/cv.docx
+          /usr/bin/python3 cv/style_docx.py cv/cv.docx
+          test -s cv/cv.docx
+          unzip -tq cv/cv.docx
+
+      - name: Commit generated HTML, PDF and DOCX
+        run: |
+          if git diff --quiet -- cv/cv.pdf cv/index.html cv/cv.docx && git ls-files --error-unmatch cv/cv.pdf >/dev/null 2>&1 && git ls-files --error-unmatch cv/index.html >/dev/null 2>&1 && git ls-files --error-unmatch cv/cv.docx >/dev/null 2>&1; then
             echo "Generated files are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cv/cv.pdf cv/index.html
+          git add cv/cv.pdf cv/index.html cv/cv.docx
           if git diff --cached --quiet; then
             echo "No PDF changes to commit."
             exit 0
           fi
-          git commit -m "docs(cv): update generated HTML and PDF"
+          git commit -m "docs(cv): update generated HTML, PDF and DOCX"
           git push
 
       - name: Prepare site files
@@ -65,6 +72,7 @@ jobs:
           git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
           cp cv/cv.pdf _site/cv/cv.pdf
           cp cv/index.html _site/cv/index.html
+          cp cv/cv.docx _site/cv/cv.docx
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
