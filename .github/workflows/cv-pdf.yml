@@ -110,6 +110,20 @@ jobs:
           cp -r cv/fonts _site/cv/
           touch _site/.nojekyll
 
+      - name: Render public Markdown landing pages
+        run: |
+          find _site -type f -iname 'readme.md' -not -path '_site/cv/*' -not -path '_site/.github/*' -print0 | while IFS= read -r -d '' source; do
+            target="$(dirname "$source")/index.html"
+            if [ ! -f "$target" ]; then
+              pandoc "$source" --from=gfm --standalone --metadata lang=cs --metadata pagetitle="Veřejné materiály" --output "$target"
+            fi
+          done
+          test -s _site/index.html
+          test -s _site/gif/index.html
+          test -s _site/ruffle/index.html
+          test -s _site/disable_search_box_suggestions/index.html
+          pandoc _site/disable_search_box_suggestions.md --from=gfm --standalone --metadata lang=cs --metadata pagetitle="Windows" --output _site/disable_search_box_suggestions.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
