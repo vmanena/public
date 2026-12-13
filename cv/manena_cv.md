@@ -8,7 +8,7 @@ Hradec Králové • [+420 777 637 362](tel:+420777637362) • [vaclav@manena.in
 
 Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast KYBcast.
 
-## Pracovní zkušenosti
+## Pracovní zkušenosti – poslední roky
 
 ### [Národní pedagogický institut České republiky](https://www.npi.cz/) [2018–dosud]{.period}
 
@@ -21,6 +21,8 @@ Online výuka informačních a komunikačních technologií na [Lyceu Březová]
 ### [SPŠ a SOU Hradební, Hradec Králové](https://www.hradebni.cz/) [2022–2026]{.period}
 
 Výuka předmětů Hardware a Operační systémy.
+
+*Přehled předchozí pedagogické a akademické praxe je uveden níže.*
 
 ## Vybrané současné projekty
 
@@ -46,7 +48,7 @@ Teorie vyučování technických předmětů.
 
 Učitelství pro střední školy, obor informatika a základy techniky.
 
-## Dřívější praxe
+## Pracovní zkušenosti – dřívější praxe
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) [2008–2019]{.period}
 
