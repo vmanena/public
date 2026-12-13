@@ -1,0 +1,89 @@
+name: Generate CV HTML and PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cv/zivotopis.md'
+      - 'cv/style.css'
+      - '.github/workflows/cv-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cv-pdf-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Install Pandoc, XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc texlive-xetex texlive-latex-recommended \
+            texlive-fonts-recommended fonts-dejavu-core
+
+      - name: Generate PDF
+        run: |
+          pandoc cv/zivotopis.md \
+            --standalone \
+            --pdf-engine=xelatex \
+            --variable mainfont="DejaVu Sans" \
+            --variable geometry:margin=2cm \
+            --variable fontsize=10pt \
+            --output cv/cv.pdf
+          test -s cv/cv.pdf
+
+      - name: Generate HTML
+        run: |
+          pandoc cv/zivotopis.md \
+            --standalone \
+            --to=html5 \
+            --metadata lang=cs-CZ \
+            --css=style.css \
+            --output cv/index.html
+          test -s cv/index.html
+
+      - name: Commit generated HTML and PDF
+        run: |
+          if git diff --quiet -- cv/cv.pdf cv/index.html && git ls-files --error-unmatch cv/cv.pdf >/dev/null 2>&1 && git ls-files --error-unmatch cv/index.html >/dev/null 2>&1; then
+            echo "Generated files are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv/cv.pdf cv/index.html
+          if git diff --cached --quiet; then
+            echo "No PDF changes to commit."
+            exit 0
+          fi
+          git commit -m "docs(cv): update generated HTML and PDF"
+          git push
+
+      - name: Prepare site files
+        run: |
+          mkdir -p _site
+          git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
+          cp cv/cv.pdf _site/cv/cv.pdf
+          cp cv/index.html _site/cv/index.html
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
