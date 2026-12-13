@@ -27,6 +27,11 @@ jobs:
         with:
           persist-credentials: true
 
+      - name: Use latest main revision
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+
       - name: Install rendering tools
         run: |
           sudo apt-get update
@@ -89,6 +94,11 @@ jobs:
             exit 0
           fi
           git commit -m "docs(cv): update generated HTML, PDF and DOCX"
+          git fetch origin main
+          if [ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]; then
+            echo '::error::Main changed during generation; a newer run must regenerate the CV.'
+            exit 1
+          fi
           git push
 
       - name: Prepare site files
