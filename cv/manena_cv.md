@@ -6,7 +6,7 @@ lang: cs-CZ
 
 Hradec Králové • [+420 777 637 362](tel:+420777637362) • [vaclav@manena.info](mailto:vaclav@manena.info) • [manena.info](https://manena.info)
 
-Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast [KYBcast](https://kybcast.cz/).
+Učím informatiku na střední škole a školím pedagogy v praktickém využití AI a v oblasti kybernetické bezpečnosti. Pomáhám školám zavádět digitální nástroje a moderuji podcast KYBcast.
 
 ## Pracovní zkušenosti
 
@@ -68,7 +68,7 @@ Zavádění e-learningu ve školách a organizacích včetně metodické podpory
 
 ## Projekty a další aktivity
 
-### [Cool pedagog](https://zstgmvimperk.cz/projekty-nasi-skoly/vzajemnym-ucenim-cool-pedagog-21-stoleti/)
+### Cool pedagog
 
 Mentor a lektor projektu ESF (CZ.1.07/1.3.00/51.0007).
 
