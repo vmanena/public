@@ -4,13 +4,13 @@ html { background: #f3f5f5; color: #18232b; font-family: Carlito, Calibri, Arial
 body { width: auto; max-width: 850px; margin: 2rem auto; padding: 3rem 3.5rem; background: white; }
 header { text-align: left; margin-bottom: .5rem; }
 h1.title { font-size: 2.45rem; color: #000; margin: 0 0 .2rem; line-height: 1.15; }
-.subtitle { color: #243B53; font-weight: bold; font-size: 1.18rem; margin: 0 0 .7rem; }
+.subtitle { color: #32658A; font-weight: bold; font-size: 1.18rem; margin: 0 0 .7rem; }
 header + p { color: #475761; font-size: .94rem; padding-bottom: .8rem; border-bottom: 1px solid #C3CED9; }
-h2 { color: #243B53; font-size: 1.32rem; margin: 1.5rem 0 .4rem; border-bottom: 1px solid #C3CED9; padding-bottom: .2rem; }
+h2 { color: #32658A; font-size: 1.32rem; margin: 1.5rem 0 .4rem; border-bottom: 1px solid #C3CED9; padding-bottom: .2rem; }
 h3 { font-size: 1.05rem; margin: .65rem 0 .1rem; line-height: 1.3; }
 .period { float: right; color: #475761; font-size: .9em; font-weight: normal; white-space: nowrap; margin-left: .7rem; }
 p { margin: 0 0 .55rem; }
-a { color: #243B53; text-decoration: underline; overflow-wrap: anywhere; }
+a { color: #32658A; text-decoration: underline; overflow-wrap: anywhere; }
 .cv-download { margin-top: 2rem; }
 @media screen and (max-width: 650px) {
   body { margin: 0; padding: 1.4rem; }
