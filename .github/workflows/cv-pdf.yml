@@ -3,10 +3,6 @@ name: Generate CV HTML and PDF
 on:
   push:
     branches: [main]
-    paths:
-      - 'cv/zivotopis.md'
-      - 'cv/style.css'
-      - '.github/workflows/cv-pdf.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,39 +17,31 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: true
 
-      - name: Install Pandoc, XeLaTeX and fonts
+      - name: Install rendering tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            pandoc texlive-xetex texlive-latex-recommended \
-            texlive-fonts-recommended fonts-dejavu-core
-
-      - name: Generate PDF
-        run: |
-          pandoc cv/zivotopis.md \
-            --standalone \
-            --pdf-engine=xelatex \
-            --variable mainfont="DejaVu Sans" \
-            --variable geometry:margin=2cm \
-            --variable fontsize=10pt \
-            --output cv/cv.pdf
-          test -s cv/cv.pdf
+          sudo apt-get install -y --no-install-recommends pandoc weasyprint fonts-crosextra-carlito poppler-utils
 
       - name: Generate HTML
         run: |
-          pandoc cv/zivotopis.md \
-            --standalone \
-            --to=html5 \
-            --metadata lang=cs-CZ \
-            --css=style.css \
-            --output cv/index.html
+          printf '%s\n' '<p class="cv-download"><a href="cv.pdf">Stáhnout životopis v PDF</a></p>' > /tmp/cv-footer.html
+          pandoc cv/zivotopis.md --standalone --to=html5 --css=style.css --include-after-body=/tmp/cv-footer.html --output cv/index.html
           test -s cv/index.html
+
+      - name: Generate PDF from HTML
+        run: |
+          weasyprint cv/index.html cv/cv.pdf
+          test -s cv/cv.pdf
+          pdfinfo cv/cv.pdf
 
       - name: Commit generated HTML and PDF
         run: |
