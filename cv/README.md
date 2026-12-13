@@ -1,16 +1,13 @@
-# Životopis – Markdown, HTML a PDF
+# Životopis – Markdown, HTML, PDF a DOCX
 
-Jediným zdrojem je [zivotopis.md](zivotopis.md). Kdykoli jej upravíte v hlavní větvi `main`, GitHub Actions vytvoří HTML i PDF.
+Jediným zdrojem je [zivotopis.md](zivotopis.md). GitHub Actions automaticky generuje všechny tři formáty.
 
-- **HTML (veřejná stránka):** https://vmanena.github.io/public/cv/
-- **PDF (ke stažení):** https://vmanena.github.io/public/cv/cv.pdf
+- **HTML:** https://vmanena.github.io/public/cv/
+- **PDF:** https://vmanena.github.io/public/cv/cv.pdf
+- **DOCX:** https://vmanena.github.io/public/cv/cv.docx
 
-Obě adresy zůstávají při aktualizacích stejné. Běžné Markdown odkazy se převádějí na klikací odkazy v HTML i PDF. Vzhled webu upravíte v [style.css](style.css). HTML je responzivní a obsahuje tiskový styl.
+Adresy zůstávají při aktualizacích stejné. HTML vytváří Pandoc, PDF WeasyPrint a DOCX Pandoc s následnou úpravou pomocí python-docx.
 
-HTML vytváří Pandoc, PDF Pandoc + XeLaTeX. Pro české znaky v PDF se používá DejaVu Sans. Vygenerované soubory `index.html` a `cv.pdf` neupravujte ručně.
+Vzhled HTML a PDF určuje [style.css](style.css), vzhled Wordu [style_docx.py](style_docx.py). Vygenerované soubory neupravujte ručně.
 
-## První spuštění
-
-V repozitáři nastavte **Settings → Pages → Build and deployment → Source → GitHub Actions**. Poté sloučte připravený pull request a v **Actions → Generate CV HTML and PDF** zkontrolujte první běh (lze spustit i ručně přes **Run workflow**).
-
-Pozor: nové workflow publikuje soubory repozitáře přímo. Pokud některé stávající stránky používají Jekyll k převodu Markdownu na HTML, bude nutné před změnou Pages nastavení ověřit jejich kompatibilitu. Workflow potřebuje povolené zapisování do repozitáře (nastavení **Settings → Actions → General → Workflow permissions**), protože commitne aktualizované PDF a HTML.
+Workflow lze spustit ručně v Actions → Generate CV HTML, PDF and DOCX. GitHub Pages musí používat jako zdroj GitHub Actions; workflow potřebuje oprávnění zapisovat do repozitáře.
