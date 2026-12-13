@@ -38,6 +38,10 @@ Výuka předmětů Hardware a Operační systémy.
 
 **[Pomoc po podvodu](https://pomocpopodvodu.cz/)** – charitativní a osvětový projekt zaměřený na pomoc obětem kybernetických podvodů a prevenci.
 
+**[Kyberprevence](https://vmanena.github.io/kyberprevence/)** – veřejně dostupné materiály, nástroje a odkazy ke školením kybernetické bezpečnosti a prevence.
+
+**[Nástěnky v Padletu](https://padlet.com/vaclavmanena)** – sdílené vzdělávací materiály, inspirace a zdroje pro pedagogy.
+
 ## Vzdělání
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) · Ph.D. [2004–2008]{.period}
