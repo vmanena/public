@@ -31,6 +31,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pandoc weasyprint fonts-crosextra-carlito poppler-utils python3-docx
 
+      - name: Prepare local Carlito fonts
+        run: |
+          mkdir -p cv/fonts
+          for face in Regular Bold Italic BoldItalic; do
+            font=$(find /usr/share/fonts -iname "Carlito-$face.ttf" -print -quit)
+            test -n "$font"
+            cp "$font" "cv/fonts/Carlito-$face.ttf"
+          done
+          cp /usr/share/doc/fonts-crosextra-carlito/copyright cv/fonts/LICENSE.txt
+
       - name: Generate HTML
         run: |
           printf '%s\n' '<p class="cv-download"><a href="manena_cv.pdf">Stáhnout PDF</a> · <a href="manena_cv.docx">Stáhnout DOCX</a></p>' > /tmp/cv-footer.html
@@ -44,6 +54,8 @@ jobs:
           weasyprint --base-url "$PWD/cv/" /tmp/cv-print.html cv/manena_cv.pdf
           test -s cv/manena_cv.pdf
           pdfinfo cv/manena_cv.pdf
+          pdffonts cv/manena_cv.pdf
+          pdffonts cv/manena_cv.pdf | awk 'NR > 2 { if ($(NF-4) != "yes") bad=1; n++ } END { exit (bad || !n) }'
 
       - name: Generate Word document
         run: |
@@ -75,6 +87,7 @@ jobs:
           git ls-files -z | tar --null -T - -cf - | tar -xf - -C _site
           cp cv/index.html _site/cv/index.html
           cp cv/manena_cv.docx _site/cv/manena_cv.docx
+          cp -r cv/fonts _site/cv/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
