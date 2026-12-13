@@ -38,7 +38,7 @@ Výuka předmětů Hardware a Operační systémy.
 
 **[Pomoc po podvodu](https://pomocpopodvodu.cz/)** – charitativní a osvětový projekt zaměřený na pomoc obětem kybernetických podvodů a prevenci.
 
-## Vzdělání {.page-break}
+## Vzdělání
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) · Ph.D. [2004–2008]{.period}
 
@@ -48,7 +48,7 @@ Teorie vyučování technických předmětů.
 
 Učitelství pro střední školy, obor informatika a základy techniky.
 
-## Pracovní zkušenosti – dřívější praxe
+## Pracovní zkušenosti – dřívější praxe {.page-break}
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) [2008–2019]{.period}
 
