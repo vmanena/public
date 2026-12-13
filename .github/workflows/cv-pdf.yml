@@ -123,6 +123,7 @@ jobs:
 
       - name: Preserve generated CV and verify public pages
         run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
           cp -r cv/fonts _site/cv/
           cp cv/index.html cv/manena_cv.html cv/manena_cv.pdf cv/manena_cv.docx cv/style.css _site/cv/
           test -s _site/index.html
