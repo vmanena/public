@@ -1,3 +1,7 @@
+@font-face { font-family: Carlito; src: url("fonts/Carlito-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Carlito; src: url("fonts/Carlito-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Carlito; src: url("fonts/Carlito-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Carlito; src: url("fonts/Carlito-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 html { background: #f3f5f5; color: #18232b; font-family: Carlito, Calibri, Arial, sans-serif; font-size: 17px; line-height: 1.4; }
