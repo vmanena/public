@@ -42,6 +42,8 @@ Výuka předmětů Hardware a Operační systémy.
 
 **[Nástěnky v Padletu](https://padlet.com/vaclavmanena)** – sdílené vzdělávací materiály, inspirace a zdroje pro pedagogy.
 
+**[WTFPL.cz](https://wtfpl.cz/)** – popularizace svobodného licencování a otevřeného sdílení autorských děl.
+
 ## Vzdělání
 
 ### [Univerzita Hradec Králové](https://www.uhk.cz/) · Ph.D. [2004–2008]{.period}
