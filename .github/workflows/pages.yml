@@ -46,7 +46,7 @@ jobs:
           source: ./_source
           destination: ./_site
 
-      - name: Preserve legacy redirects and verify public pages
+      - name: Verify public pages
         run: |
           sudo chown -R "$(id -u):$(id -g)" _site
           python3 - <<'PY'
@@ -59,15 +59,11 @@ jobs:
               print("::warning::Repository heading not found in landing page")
           page.write_text(html, encoding="utf-8")
           PY
-          mkdir -p _site/cv
-          cp cv/index.html cv/manena_cv.html cv/manena_cv.pdf cv/manena_cv.docx _site/cv/
-          test -s _site/cv/manena_cv.pdf
-          test -s _site/cv/manena_cv.docx
           test -s _site/index.html
           test -s _site/gif/index.html
           test -s _site/ruffle/index.html
           test -s _site/disable_search_box_suggestions/index.html
-          test -s _site/cv/index.html
+          test ! -e _site/cv
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
