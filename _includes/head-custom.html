@@ -1,0 +1,10 @@
+{% include head-custom-google-analytics.html %}
+
+{% if page.url == "/" or page.url == "/index.html" %}
+<style>
+  /* Hide Primer's extra repository heading on the homepage only. */
+  .markdown-body > h1:first-child:has(> a:only-child[href="{{ '/' | absolute_url }}"]) {
+    display: none;
+  }
+</style>
+{% endif %}
