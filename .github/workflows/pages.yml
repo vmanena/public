@@ -1,0 +1,100 @@
+name: Publish public site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: public-pages-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare Jekyll source
+        run: |
+          mkdir -p _source
+          git ls-files -z | tar --null -T - -cf - | tar -xf - -C _source
+          rm -rf _source/.github
+          rm -f _source/.nojekyll
+          if [ ! -f _source/_config.yml ]; then
+            printf '%s\n' 'theme: jekyll-theme-primer' > _source/_config.yml
+          fi
+
+      - name: Build public site with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_source
+          destination: ./_site
+
+      - name: Preserve legacy redirects and verify public pages
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          page = Path("_site/index.html")
+          html = page.read_text(encoding="utf-8")
+          html, count = re.subn(r'<h1>\s*<a\b[^>]*>\s*public\s*</a>\s*</h1>', '', html, count=1)
+          if not count:
+              print("::warning::Repository heading not found in landing page")
+          page.write_text(html, encoding="utf-8")
+          PY
+          mkdir -p _site/cv
+          cp cv/index.html cv/manena_cv.html cv/manena_cv.pdf cv/manena_cv.docx _site/cv/
+          test -s _site/cv/manena_cv.pdf
+          test -s _site/cv/manena_cv.docx
+          test -s _site/index.html
+          test -s _site/gif/index.html
+          test -s _site/ruffle/index.html
+          test -s _site/disable_search_box_suggestions/index.html
+          test -s _site/cv/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Delete Pages artifact after successful deployment
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact_ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages") | .id')
+          for artifact_id in $artifact_ids; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+          done
+
+
+      - name: Clean up older Pages artifacts
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact_ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=github-pages&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          for artifact_id in $artifact_ids; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+          done
